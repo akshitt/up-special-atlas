@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind CSS v4 defaults dark: utilities to @media (prefers-color-scheme: dark).
+ * Override it to follow the .dark class toggled on <html> so OS dark mode never
+ * washes out badges on the light Parchment theme.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* === SHAHI ILLUMINATED PARCHMENT (DEFAULT ROYAL LIGHT THEME) === */
+  :root {
+    --atlas-bg: #f5eedc;
+    --atlas-surface: #fffdf7;
+    --atlas-surface-2: #ede3cc;
+    --atlas-border: #d8c7a6;
+    --atlas-border-strong: #b89b67;
+    --atlas-gold: #b08227;
+    --atlas-gold-ink: #6e4908; /* High WCAG AA/AAA text contrast on light parchment */
+    --atlas-gold-bright: #d4a438;
+    --atlas-gold-soft: rgba(176, 130, 39, 0.14);
+    --atlas-ink: #1e1610;
+    --atlas-ink-muted: #5a4b3c;
+    --atlas-ink-subtle: #70604e;
+    --atlas-accent: #9e2a2b;
+    --atlas-accent-soft: #faebe6;
+    --atlas-map-bg: #efe6d0;
+    --atlas-district-base: #e9dec4;
+    --atlas-district-stroke: #9e8c6c;
+    --atlas-grid: rgba(145, 110, 52, 0.14);
+    --atlas-shadow: 0 14px 36px -14px rgba(55, 36, 14, 0.22);
+  }
+
+  /* === IMPERIAL OBSIDIAN & BURNISHED GOLD (DARK THEME) === */
+  .dark {
+    --atlas-bg: #0a0e15;
+    --atlas-surface: #111722;
+    --atlas-surface-2: #192231;
+    --atlas-border: #2a3649;
+    --atlas-border-strong: #685226;
+    --atlas-gold: #d4af37;
+    --atlas-gold-ink: #f5d061;
+    --atlas-gold-bright: #f5d061;
+    --atlas-gold-soft: rgba(212, 175, 55, 0.16);
+    --atlas-ink: #f6f0e2;
+    --atlas-ink-muted: #b8c0cc;
+    --atlas-ink-subtle: #8b98ab;
+    --atlas-accent: #e06d44;
+    --atlas-accent-soft: rgba(224, 109, 68, 0.16);
+    --atlas-map-bg: #0c121b;
+    --atlas-district-base: #182332;
+    --atlas-district-stroke: #3c4f66;
+    --atlas-grid: rgba(212, 175, 55, 0.08);
+    --atlas-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.72);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--atlas-bg);
+    color: var(--atlas-ink);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.22s ease, color 0.22s ease;
+  }
+}
+
+.font-royal {
+  font-family: 'Cinzel', 'Fraunces', 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', Georgia, serif;
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', Georgia, serif;
+}
+
+.font-mono-data {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Semantic high-contrast tinted pills across light parchment & dark obsidian */
+@layer components {
+  .pill-amber {
+    @apply border bg-amber-100 text-amber-950 border-amber-400/85 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-400/45;
+  }
+  .pill-orange {
+    @apply border bg-orange-100 text-orange-950 border-orange-400/85 dark:bg-orange-500/20 dark:text-orange-200 dark:border-orange-400/45;
+  }
+  .pill-emerald {
+    @apply border bg-emerald-100 text-emerald-950 border-emerald-400/85 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-400/45;
+  }
+  .pill-red {
+    @apply border bg-red-100 text-red-950 border-red-400/85 dark:bg-red-500/20 dark:text-red-200 dark:border-red-400/45;
+  }
+  .pill-sky {
+    @apply border bg-sky-100 text-sky-950 border-sky-300/85 dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-400/45;
+  }
+  .pill-blue {
+    @apply border bg-blue-100 text-blue-950 border-blue-300/85 dark:bg-blue-500/20 dark:text-blue-200 dark:border-blue-400/45;
+  }
+  .pill-fuchsia {
+    @apply border bg-fuchsia-100 text-fuchsia-950 border-fuchsia-300/85 dark:bg-fuchsia-500/20 dark:text-fuchsia-200 dark:border-fuchsia-400/45;
+  }
+  .pill-violet {
+    @apply border bg-violet-100 text-violet-950 border-violet-300/85 dark:bg-violet-500/20 dark:text-violet-200 dark:border-violet-400/45;
+  }
+  .pill-indigo {
+    @apply border bg-indigo-100 text-indigo-950 border-indigo-300/85 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-400/45;
+  }
+  .pill-stone {
+    @apply border bg-stone-200/90 text-stone-900 border-stone-400 dark:bg-stone-500/25 dark:text-stone-100 dark:border-stone-400/50;
+  }
+}
+
+.royal-gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--atlas-gold) 22%,
+    var(--atlas-gold-bright) 50%,
+    var(--atlas-gold) 78%,
+    transparent 100%
+  );
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--atlas-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--atlas-gold);
+}
+
+/* Royal Jaali & Parchment Cartographic Canvas */
+.atlas-map-canvas {
+  background-color: var(--atlas-map-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(120, 86, 32, 0.14) 100%),
+    radial-gradient(circle at 1px 1px, var(--atlas-grid) 1.1px, transparent 0);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.dark .atlas-map-canvas {
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(212, 175, 55, 0.04) 0%, transparent 56%, rgba(0, 0, 0, 0.58) 100%),
+    radial-gradient(circle at 1px 1px, var(--atlas-grid) 1.1px, transparent 0);
+  background-size: 100% 100%, 24px 24px;
+}
+
+/* District path smooth interactions */
+.district-path {
+  transition: fill 0.22s ease, stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.22s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+
+.district-path:hover {
+  filter: brightness(1.06);
+}
+
+.dark .district-path:hover {
+  filter: brightness(1.2);
+}
+
+@keyframes riverFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-river-flow {
+  animation: riverFlow 2.6s linear infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Print support for revision sheets */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
