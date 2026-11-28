@@ -126,16 +126,23 @@ const KEYWORD_RULES: Array<[RegExp, string]> = [
   [/patchwork|applique/i, 'patchwork'],
 
   // Culture, Gharanas, Folk & Sahitya
-  [/kathak/i, 'kathak'],
-  [/tabla/i, 'tabla'],
-  [/shehnai/i, 'shehnai'],
-  [/sitar|imdadkhani/i, 'sitar'],
+  [/kirana|bhimsen/i, 'bhimsen_joshi'],
+  [/bismillah|shehnai/i, 'bismillah_khan'],
+  [/lucknow gharana|birju|kathak/i, 'birju_maharaj'],
+  [/banaras gharana|tabla|zakir/i, 'zakir_hussain'],
+  [/sitar|imdadkhani|ravi shankar/i, 'ravi_shankar'],
+  [/girija devi|thumri/i, 'girija_devi'],
+  [/agra gharana|faiyaz/i, 'faiyaz_khan'],
+  [/atrauli|alladiya/i, 'alladiya_khan'],
+  [/sarangi/i, 'sarangi'],
+  [/bansuri|flute/i, 'bansuri'],
+  [/tanpura/i, 'tanpura'],
   [/sarod/i, 'sarod'],
-  [/gharana|thumri|khayal|haveli/i, 'harmonium_vocal'],
-  [/holi/i, 'lathmar_holi'],
+  [/ramlila/i, 'ramlila'],
+  [/holi/i, 'holi_festival'],
   [/raslila|charkula|mayur/i, 'raslila'],
   [/kumbh|magh mela|snan/i, 'kumbh_mela'],
-  [/deepawali|deepotsav/i, 'dev_deepawali'],
+  [/deepawali|deepotsav|diwali/i, 'diwali_lamps'],
   [/dargah|qawwali|dewa|salar|numaish/i, 'qawwali_dargah'],
   [/cattle|bateshwar|dadri|nauchandi/i, 'cattle_fair'],
   [/nautanki|swang/i, 'nautanki_theatre'],
@@ -147,13 +154,26 @@ const KEYWORD_RULES: Array<[RegExp, string]> = [
   [/ghalib/i, 'mirza_ghalib'],
   [/syed ahmad/i, 'sir_syed'],
   [/bachchan/i, 'harivansh_bachchan'],
+  [/mahadevi/i, 'mahadevi_varma'],
+  [/surdas/i, 'surdas'],
+  [/jaishankar/i, 'jaishankar_prasad'],
+  [/maithili/i, 'maithili_sharan_gupt'],
 
   // History & 1857
-  [/lakshmibai/i, 'rani_lakshmibai'],
-  [/mangal pandey/i, 'mangal_pandey'],
-  [/nana saheb/i, 'nana_saheb'],
+  [/lakshmibai|jhansi/i, 'rani_lakshmibai'],
+  [/jhalkari/i, 'jhalkari_bai'],
+  [/mangal pandey|ballia/i, 'mangal_pandey'],
+  [/nana saheb|bithoor/i, 'nana_saheb'],
   [/tatya tope/i, 'tatya_tope'],
-  [/hazrat mahal/i, 'begum_hazrat_mahal'],
+  [/hazrat mahal|lucknow.*1857/i, 'begum_hazrat_mahal'],
+  [/ahmadullah|faizabad|ayodhya.*1857/i, 'ahmadullah_shah'],
+  [/bakht khan|bareilly/i, 'bakht_khan'],
+  [/kunwar singh/i, 'kunwar_singh'],
+  [/uda devi/i, 'uda_devi'],
+  [/malaviya/i, 'madan_mohan_malaviya'],
+  [/shastri/i, 'lal_bahadur_shastri'],
+  [/chauri chaura/i, 'chauri_chaura'],
+  [/kakori/i, 'kakori_conspiracy'],
   [/azad/i, 'chandrashekhar_azad'],
   [/bismil|ashfaq/i, 'ram_prasad_bismil'],
   [/ashoka|prashasti/i, 'ashoka_lion_capital'],
@@ -162,12 +182,18 @@ const KEYWORD_RULES: Array<[RegExp, string]> = [
   [/alamgirpur|sinauli|atranjikhera|damdama|koldihwa|hulas/i, 'harappan_archaeology'],
 
   // Wildlife, Ramsar, Industry & Geo
+  [/sur sarovar|keetham/i, 'sur_sarovar'],
+  [/haiderpur/i, 'haiderpur_wetland'],
+  [/nawabganj/i, 'nawabganj_bs'],
+  [/bakhira/i, 'bakhira_wls'],
+  [/patna bird/i, 'patna_bs'],
   [/tiger|ranipur|dudhwa|amangarh|pilibhit/i, 'bengal_tiger'],
-  [/sarus|sarsai|saman|sauj/i, 'sarus_crane'],
+  [/sarus|sarsai/i, 'sarus_crane'],
   [/barasingha/i, 'barasingha'],
   [/gharial|kukrail|katarniaghat|chambal/i, 'gharial'],
   [/dolphin/i, 'gangetic_dolphin'],
   [/rhino/i, 'one_horned_rhino'],
+  [/elephant/i, 'asian_elephant'],
   [/jatayu|vulture/i, 'vulture_jatayu'],
   [/lion safari/i, 'asiatic_lion'],
   [/peacock/i, 'peacock'],
@@ -190,10 +216,86 @@ const KEYWORD_RULES: Array<[RegExp, string]> = [
   [/ganga|gomti|ghaghara|saryu|betwa|ken|rapti/i, 'ganga_river'],
 ];
 
+const DIVERSE_POOLS: Record<string, string[]> = {
+  migratory_ducks: [
+    'painted_stork',
+    'black_necked_stork',
+    'eurasian_spoonbill',
+    'northern_pintail',
+    'red_crested_pochard',
+    'gadwall',
+    'common_teal',
+    'indian_skimmer',
+    'openbill_stork',
+    'ruddy_shelduck',
+    'purple_swamphen',
+    'pheasant_tailed_jacana',
+    'spot_billed_duck',
+    'sarus_crane',
+  ],
+  harmonium_vocal: [
+    'harmonium_vocal',
+    'bhimsen_joshi',
+    'bismillah_khan',
+    'birju_maharaj',
+    'ravi_shankar',
+    'zakir_hussain',
+    'girija_devi',
+    'faiyaz_khan',
+    'alladiya_khan',
+    'sarangi',
+    'tanpura',
+  ],
+  rani_lakshmibai: [
+    'rani_lakshmibai',
+    'mangal_pandey',
+    'nana_saheb',
+    'tatya_tope',
+    'begum_hazrat_mahal',
+    'ahmadullah_shah',
+    'bakht_khan',
+    'kunwar_singh',
+    'jhalkari_bai',
+    'uda_devi',
+    'chandrashekhar_azad',
+    'ram_prasad_bismil',
+  ],
+  handloom: [
+    'indian_handloom',
+    'cotton_textile',
+    'silk_weaving',
+    'banarasi_saree',
+    'chikankari',
+    'zari_zardozi',
+    'carpet_weaving',
+    'handloom',
+  ],
+};
+
+function hashText(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) {
+    h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
 export function matchConceptPhoto(text: string, fallbackKey = 'ganga_river'): string {
   for (const [re, key] of KEYWORD_RULES) {
     if (re.test(text) && CONCEPT_MEDIA[key]) {
+      if (DIVERSE_POOLS[key]) {
+        const pool = DIVERSE_POOLS[key].filter((k) => CONCEPT_MEDIA[k]);
+        if (pool.length > 0) {
+          return CONCEPT_MEDIA[pool[hashText(text) % pool.length]];
+        }
+      }
       return CONCEPT_MEDIA[key];
+    }
+  }
+  if (DIVERSE_POOLS[fallbackKey]) {
+    const pool = DIVERSE_POOLS[fallbackKey].filter((k) => CONCEPT_MEDIA[k]);
+    if (pool.length > 0) {
+      return CONCEPT_MEDIA[pool[hashText(text) % pool.length]];
     }
   }
   return CONCEPT_MEDIA[fallbackKey] || Object.values(CONCEPT_MEDIA)[0];
